@@ -52,7 +52,16 @@
   table.example td { border: 1px solid #999; padding: 4px 14px; }
   .q { display: flex; align-items: center; gap: 12px; margin: 10px 0; padding: 4px; border-radius: 3px; }
   .q label { min-width: 10em; }
-  .q select { padding: 4px 8px; min-width: 6em; border: 1px solid #777; border-radius: 3px; background: #fff; }
+  .q select {
+    appearance: none; -webkit-appearance: none;
+    height: 38px; min-width: 7.5em; padding: 0 36px 0 14px;
+    border: 1px solid #c3c8d0; border-radius: 8px; color: #1a1a1a; cursor: pointer;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23555' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+    box-shadow: 0 1px 2px rgba(0,0,0,.06); transition: border-color .15s, box-shadow .15s;
+  }
+  .q select:hover:not(:disabled) { border-color: #8d96a3; }
+  .q select:focus-visible { outline: none; border-color: #1d5fbf; box-shadow: 0 0 0 3px rgba(29,95,191,.25); }
+  .q select:disabled { background-color: #f3f4f6; color: #555; cursor: default; box-shadow: none; }
   .q.flash { background: #fff3c4; }
 
   footer { display: flex; align-items: center; gap: 6px; padding: 8px 16px; background: #dcdcdc; border-top: 1px solid #bbb; flex-wrap: wrap; }
