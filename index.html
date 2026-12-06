@@ -33,7 +33,8 @@
   .pane { overflow: auto; padding: 20px 28px; min-width: 0; }
   #left { flex: 0 0 var(--left); }
   #right { flex: 1 1 0; }
-  #divider { flex: 0 0 8px; background: #d0d0d0; cursor: col-resize; border-left: 1px solid #bbb; border-right: 1px solid #bbb; }
+  #divider { flex: 0 0 10px; background: #d0d0d0; cursor: col-resize; touch-action: none; user-select: none; }
+  main.dragging { user-select: none; -webkit-user-select: none; cursor: col-resize; }
   #divider:hover, #divider:focus-visible { background: #a9c3ea; }
 
   .pane h2 { font-size: 20px; margin: 0 0 4px; }
@@ -154,7 +155,7 @@
   <h2>IELTS Reading – Passage 3</h2>
   <ul>
     <li>You have <b>25 minutes</b> for Questions 27-32. The timer starts when you press Start.</li>
-    <li>Do <b>not</b> look anything up online or use other tabs or apps. Leaving this window is counted and shown on your result.</li>
+    <li>Do <b>not</b> look anything up online or use other tabs or apps. The test runs in <b>full screen</b>. Leaving full screen or this window is counted and sent with your result.</li>
     <li>Select text in the passage or questions to highlight it. Click a highlight to remove it.</li>
     <li>The test is submitted automatically when time runs out. Your progress is saved if the page reloads.</li>
   </ul>
@@ -175,8 +176,8 @@
 </dialog>
 
 <dialog id="warnDlg">
-  <h2>You left the test window</h2>
-  <p>Please stay on this page and do not look anything up online. Times you have left the test: <b id="warnCount"></b>.</p>
+  <h2>You left the test screen</h2>
+  <p>The test must stay in full screen. Do not switch tabs or apps, and do not look anything up online. Times you have left the test screen: <b id="warnCount"></b>.</p>
   <form method="dialog" class="actions"><button class="primary">Back to the test</button></form>
 </dialog>
 
@@ -184,7 +185,7 @@
   <h2>Results</h2>
   <p>The source document contains no answer key, so answers are listed but not scored.</p>
   <p id="sendStatus" role="status"><span id="sendMsg"></span> <button id="retryBtn" hidden>Retry sending</button></p>
-  <p>Name: <b id="rName"></b><br>Time used: <b id="rTime"></b> · Times you left the test window: <b id="rLeaves"></b></p>
+  <p>Name: <b id="rName"></b><br>Time used: <b id="rTime"></b> · Times you left the test screen: <b id="rLeaves"></b></p>
   <table>
     <thead><tr><th>Q</th><th>Paragraph</th><th>Your answer</th></tr></thead>
     <tbody id="rBody"></tbody>
@@ -259,7 +260,7 @@ $('startForm').addEventListener('submit', e => {
   if (!name) { $('studentName').value = ''; return $('startForm').reportValidity(); }
   S.name = name;
   S.started = true; S.startAt = Date.now(); S.endAt = S.startAt + DURATION; save();
-  $('intro').close(); tick();
+  $('intro').close(); tick(); goFull();
 });
 
 // ---- Submit / results ----
@@ -276,6 +277,7 @@ function finish() {
   if (S.submitted) return;
   S.submitted = true; S.submitAt = Math.min(Date.now(), S.endAt); save();
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   showResults();
   sendResults();
 }
@@ -302,7 +304,7 @@ async function sendResults() {
     name: S.name,
     'submitted-at': new Date(S.submitAt).toLocaleString(),
     'time-used': fmt(S.submitAt - S.startAt),
-    'tab-leave-count': String(S.leaves),
+    'times-left-test-screen': String(S.leaves),
   };
   for (const n in QUESTIONS) body['Q' + n] = answerText(n);
   let ok = false;
@@ -341,16 +343,31 @@ function showResults() {
 $('restartBtn').addEventListener('click', () => { localStorage.removeItem(KEY); location.reload(); });
 
 // ---- Leaving the window (counted on return, so a reload is not counted) ----
-let away = false;
-function leave() { if (active()) away = true; }
+let away = false, countedAt = 0;
+// A blur right after a counted fullscreen exit is the same incident, not a second one.
+function leave() { if (active() && Date.now() - countedAt > 1000) away = true; }
+function warn() {
+  $('warnCount').textContent = S.leaves;
+  if (!$('warnDlg').open) $('warnDlg').showModal();
+}
 function back() {
   if (!away) return;
   away = false;
   if (!active()) return;
-  S.leaves++; save();
-  $('warnCount').textContent = S.leaves;
-  if (!$('warnDlg').open) $('warnDlg').showModal();
+  S.leaves++; countedAt = Date.now(); save();
+  warn();
 }
+
+// ---- Full screen is required during the test (skipped where unsupported, e.g. iPhone) ----
+const needFull = () => active() && document.fullscreenEnabled && !document.fullscreenElement;
+function goFull() { if (needFull()) document.documentElement.requestFullscreen().catch(() => {}); }
+document.addEventListener('fullscreenchange', () => {
+  if (!needFull()) return;
+  if (document.hasFocus()) { away = true; back(); } // exited with Esc; otherwise counted on return
+  else { away = true; warn(); }
+});
+$('warnDlg').addEventListener('cancel', e => e.preventDefault());
+$('warnDlg').addEventListener('close', () => { goFull(); setTimeout(() => { if (needFull()) warn(); }, 1500); });
 document.addEventListener('visibilitychange', () => document.hidden ? leave() : back());
 window.addEventListener('blur', leave);
 window.addEventListener('focus', back);
@@ -433,12 +450,17 @@ $('clearHl').addEventListener('click', () => { [...S.hl].forEach(h => removeHl(h
 // ---- Resizable divider ----
 const main = $('main'), div = $('divider');
 const setLeft = pct => main.style.setProperty('--left', Math.min(80, Math.max(20, pct)) + '%');
+const drag = e => { const b = main.getBoundingClientRect(); setLeft((e.clientX - b.left) / b.width * 100); };
+const endDrag = () => { div.removeEventListener('pointermove', drag); main.classList.remove('dragging'); };
 div.addEventListener('pointerdown', e => {
+  e.preventDefault(); // do not start a text selection
   div.setPointerCapture(e.pointerId);
-  const move = ev => { const b = main.getBoundingClientRect(); setLeft((ev.clientX - b.left) / b.width * 100); };
-  div.addEventListener('pointermove', move);
-  div.addEventListener('pointerup', () => div.removeEventListener('pointermove', move), { once: true });
+  main.classList.add('dragging');
+  div.addEventListener('pointermove', drag);
 });
+div.addEventListener('pointerup', endDrag);
+div.addEventListener('pointercancel', endDrag);
+div.addEventListener('lostpointercapture', endDrag);
 div.addEventListener('keydown', e => {
   const cur = parseFloat(main.style.getPropertyValue('--left')) || 50;
   if (e.key === 'ArrowLeft') setLeft(cur - 5);
@@ -451,6 +473,7 @@ updateNav();
 if (!S.started) $('intro').showModal();
 else if (S.submitted) showResults();
 else if (Date.now() >= S.endAt) finish();
+else if (needFull()) warn(); // reloaded mid-test: a click is needed to re-enter full screen
 tick();
 </script>
 </body>
