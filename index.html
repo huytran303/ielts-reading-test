@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Reading – Cambridge 6 Test 1, Passage 3</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex; flex-direction: column; overflow: hidden;
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1a1a1a; background: #e9e9e9;
+  }
+  button, select { font: inherit; }
+  :focus-visible { outline: 3px solid #1d5fbf; outline-offset: 2px; }
+  button {
+    padding: 6px 14px; border: 1px solid #888; border-radius: 3px; background: #fff; cursor: pointer;
+  }
+  button:hover { background: #f2f2f2; }
+  button.primary { background: #1d5fbf; border-color: #1d5fbf; color: #fff; }
+  button.primary:hover { background: #174d9b; }
+
+  header {
+    display: flex; align-items: center; gap: 16px; padding: 8px 16px;
+    background: #dcdcdc; border-bottom: 1px solid #bbb;
+  }
+  header h1 { font-size: 16px; margin: 0; flex: 1; font-weight: 600; }
+  #timer { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 92px; text-align: right; }
+  #timer.low { color: #c00; }
+
+  main { flex: 1; display: flex; min-height: 0; background: #fff; --left: 50%; }
+  .pane { overflow: auto; padding: 20px 28px; min-width: 0; }
+  #left { flex: 0 0 var(--left); }
+  #right { flex: 1 1 0; }
+  #divider { flex: 0 0 8px; background: #d0d0d0; cursor: col-resize; border-left: 1px solid #bbb; border-right: 1px solid #bbb; }
+  #divider:hover, #divider:focus-visible { background: #a9c3ea; }
+
+  .pane h2 { font-size: 20px; margin: 0 0 4px; }
+  .pane h3 { font-size: 17px; margin: 24px 0 4px; }
+  .note { color: #444; }
+  .sub { font-style: italic; margin-top: 0; }
+  .para { display: flex; gap: 12px; }
+  .para b { flex: 0 0 1.2em; }
+  .headings { border: 1px solid #999; padding: 10px 16px; margin: 12px 0; }
+  .headings ol { list-style: none; padding: 0; margin: 6px 0 0; }
+  .headings li { display: flex; gap: 12px; }
+  .headings li span:first-child { flex: 0 0 2.2em; text-align: right; }
+  table.example { border-collapse: collapse; margin: 12px 0; }
+  table.example td { border: 1px solid #999; padding: 4px 14px; }
+  .q { display: flex; align-items: center; gap: 12px; margin: 10px 0; padding: 4px; border-radius: 3px; }
+  .q label { min-width: 10em; }
+  .q select { padding: 4px 8px; min-width: 6em; border: 1px solid #777; border-radius: 3px; background: #fff; }
+  .q.flash { background: #fff3c4; }
+
+  footer { display: flex; align-items: center; gap: 6px; padding: 8px 16px; background: #dcdcdc; border-top: 1px solid #bbb; flex-wrap: wrap; }
+  footer button { min-width: 40px; padding: 4px 8px; }
+  footer button.answered { background: #333; color: #fff; border-color: #333; }
+  footer .spacer { flex: 1; }
+
+  mark.hl { background: #ffe86b; color: inherit; cursor: pointer; }
+  #hlBtn { position: fixed; z-index: 10; padding: 4px 10px; font-size: 14px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+
+  dialog { border: 1px solid #888; border-radius: 4px; max-width: min(640px, 92vw); padding: 20px 24px; }
+  dialog::backdrop { background: rgba(0,0,0,.45); }
+  dialog h2 { margin-top: 0; font-size: 20px; }
+  dialog .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+  #startForm label { display: block; font-weight: 600; margin-top: 8px; }
+  #studentName { font: inherit; width: 100%; padding: 6px 8px; border: 1px solid #777; border-radius: 3px; }
+  #sendStatus.fail { color: #c00; }
+  #results table { border-collapse: collapse; width: 100%; }
+  #results th, #results td { border: 1px solid #bbb; padding: 4px 8px; text-align: left; vertical-align: top; }
+
+  @media (max-width: 800px) {
+    main { flex-direction: column; }
+    #left, #right { flex: 1 1 0; min-height: 0; }
+    #divider { display: none; }
+    #right { border-top: 2px solid #bbb; }
+    .pane { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Cambridge 6 – Test 1 · Reading Passage 3</h1>
+  <span id="timer" role="timer" aria-label="Time remaining">25:00</span>
+  <button id="submitBtn" class="primary">Submit</button>
+</header>
+
+<main id="main">
+  <section class="pane hl-root" id="left" aria-label="Reading passage">
+    <p class="note"><b>READING PASSAGE 3</b></p>
+    <p class="note">You should spend time on <b>Questions 27-32</b> which are based on Reading Passage 3 on the following pages.</p>
+    <h2>Climate Change and the Inuit</h2>
+    <p class="sub">The threat posed by climate change in the Arctic and the problems faced by Canada's Inuit people</p>
+
+    <p class="para"><b>A</b><span>Unusual incidents are being reported across the Arctic. Inuit families going off on snowmobiles to prepare their summer hunting camps have found themselves cut off from home by a sea of mud, following early thaws. There are reports of igloos losing their insulating properties as the snow drips and refreezes, of lakes draining into the sea as permafrost melts, and sea ice breaking up earlier than usual, carrying seals beyond the reach of hunters. Climate change may still be a rather abstract idea to most of us, but in the Arctic it is already having dramatic effects - if summertime ice continues to shrink at its present rate, the Arctic Ocean could soon become virtually ice-free in summer. The knock-on effects are likely to include more warming, cloudier skies, increased precipitation and higher sea levels. Scientists are increasingly keen to find out what's going on because they consider the Arctic the 'canary in the mine' for global warming - a warning of what's in store for the rest of the world.</span></p>
+
+    <p class="para"><b>B</b><span>For the Inuit the problem is urgent. They live in precarious balance with one of the toughest environments on earth. Climate change, whatever its causes is a direct threat to their way of life. Nobody knows the Arctic as well as the locals, which is why they are not content simply to stand back and let outside experts tell them what's happening in Canada, where the Inuit people are jealously guarding their hard-won autonomy in the country's newest territory, Nunavut, they believe their best hope of survival in this changing environment lies in combining their ancestral knowledge with the best of modern science. This is a challenge in itself.</span></p>
+
+    <p class="para"><b>C</b><span>The Canadian Arctic is a vast, treeless polar desert that’s covered with snow for most of the year. Venture into this terrain and you get some idea of the hardships facing anyone who calls this home. Farming is out of the question and nature offers meagre pickings. Humans first settled in the Arctic a mere 4,500 years ago, surviving by exploiting sea mammals and fish. The environment tested them to the limits sometimes the colonists were successful, sometimes they failed and vanished. But around a thousand years ago, one group emerged that was uniquely well adapted to cope with the Arctic environment. These Thule people moved in from Alaska, bringing kayaks, sleds, dogs, pottery and iron tools. They are the ancestors of today's Inuit people.</span></p>
+
+    <p class="para"><b>D</b><span>Life for the descendants of the Thule people is still harsh. Nunavut is 1.9 million square kilometres of rock and ice, and a handful of islands around the North Pole. It's currently home to 2,500 people, all but a handful of them indigenous Inuit. Over the past 40 years, most have abandoned their nomadic ways and settled in the territory's 28 isolated communities, but they still rely heavily on nature to provide food and clothing. Provisions available in local shops have to be flown into Nunavut on one of the most costly air networks in the world, or brought by supply ship during the few ice-free weeks of summer. It would cost a family around £7,000 a year to replace meat they obtained themselves through hunting with imported meat. Economic opportunities are scarce, and for many people state benefits are their only income.</span></p>
+
+    <p class="para"><b>E</b><span>While the Inuit may not actually starve if hunting and trapping are curtailed by climate change, there has certainly been an impact on people's health. Obesity, heart disease and diabetes are beginning to appear in a people for whom these have never before been problems. There has been a crisis of identity as the traditional skills of hunting, trapping and preparing skins have begun to disappear. In Nunavut's igloo and email society, where adults who were born in igloos have children who may never have been out on the land, there's a high incidence of depression.</span></p>
+
+    <p class="para"><b>F</b><span>With so much at stake, the Inuit are determined to play a key role in teasing out the mysteries of climate change in the Arctic. Having survived there for centuries, they believe their wealth of traditional knowledge is vital to the task. And Western scientists are starting to draw on this wisdom, increasingly referred to as 'Inuit Qaujimajatuqangit', or IQ. 'In the early days scientists ignored us when they came up here to study anything. They just figured these people don't know very much so we won't ask them,' says John Amagoalik, an Inuit leader and politician. "But in recent years IQ has had much more credibility and weight. In fact, it is now a requirement for anyone hoping to get permission to do research that they consult the communities who are helping to set the research agenda to reflect their most important concerns. They can turn down applications from scientists they believe will work against their interests, or research projects that will impinge too much on their daily lives and traditional activities.</span></p>
+
+    <p class="para"><b>G</b><span>Some scientists doubt the value of traditional knowledge because the occupation of the Arctic doesn't go back far enough. Others, however, point out that the first weather stations in the far north date back just 50 years. There are still huge gaps in our environmental knowledge, and despite the scientific onslaught, many predictions are no more than best guesses. IQ could help to bridge the gap and resolve the tremendous uncertainty about how much of what we're seeing is natural capriciousness and how much is the consequence of human activity.</span></p>
+  </section>
+
+  <div id="divider" role="separator" aria-orientation="vertical" aria-label="Resize panes" tabindex="0"></div>
+
+  <section class="pane hl-root" id="right" aria-label="Questions">
+    <h3 style="margin-top:0">Questions 27-32</h3>
+    <p>Reading Passage 3 has seven paragraphs, <b>A-G.</b></p>
+    <p><i>Choose the correct heading for paragraphs <b>B-G</b> from the list of headings below.</i></p>
+    <p><i>Write the correct number, i-ix, in boxes 27–32 on your answer sheet.</i></p>
+
+    <div class="headings">
+      <b>List of Headings</b>
+      <ol>
+        <li><span>i</span><span>The reaction of the Inuit community to climate change</span></li>
+        <li><span>ii</span><span>Understanding of climate change remains limited</span></li>
+        <li><span>iii</span><span>Alternative sources of essential supplies</span></li>
+        <li><span>iv</span><span>Respect for Inuit opinion grows</span></li>
+        <li><span>v</span><span>A healthier choice of food</span></li>
+        <li><span>vi</span><span>A difficult landscape</span></li>
+        <li><span>vii</span><span>Negative effects on well-being</span></li>
+        <li><span>viii</span><span>Alarm caused by unprecedented events in the Arctic</span></li>
+        <li><span>ix</span><span>The benefits of an easier existence</span></li>
+      </ol>
+    </div>
+
+    <table class="example">
+      <tr><td><i>Example</i><br>Paragraph A</td><td><i>Answer</i><br>viii</td></tr>
+    </table>
+
+    <div id="qs"></div>
+  </section>
+</main>
+
+<footer aria-label="Question navigation">
+  <span>Part 3</span>
+  <span id="nav"></span>
+  <span class="spacer"></span>
+  <button id="clearHl">Clear highlights</button>
+</footer>
+
+<button id="hlBtn" hidden></button>
+
+<dialog id="intro">
+  <h2>IELTS Reading – Passage 3</h2>
+  <ul>
+    <li>You have <b>25 minutes</b> for Questions 27-32. The timer starts when you press Start.</li>
+    <li>Do <b>not</b> look anything up online or use other tabs or apps. Leaving this window is counted and shown on your result.</li>
+    <li>Select text in the passage or questions to highlight it. Click a highlight to remove it.</li>
+    <li>The test is submitted automatically when time runs out. Your progress is saved if the page reloads.</li>
+  </ul>
+  <form id="startForm">
+    <label for="studentName">Full name</label>
+    <input id="studentName" name="name" required autocomplete="name">
+    <div class="actions"><button id="startBtn" class="primary">Start</button></div>
+  </form>
+</dialog>
+
+<dialog id="confirmDlg">
+  <h2>Submit your answers?</h2>
+  <p>You still have <span id="confirmLeft"></span> left. You cannot change your answers after submitting.</p>
+  <form method="dialog" class="actions">
+    <button value="no">Keep working</button>
+    <button value="yes" class="primary">Submit</button>
+  </form>
+</dialog>
+
+<dialog id="warnDlg">
+  <h2>You left the test window</h2>
+  <p>Please stay on this page and do not look anything up online. Times you have left the test: <b id="warnCount"></b>.</p>
+  <form method="dialog" class="actions"><button class="primary">Back to the test</button></form>
+</dialog>
+
+<dialog id="results">
+  <h2>Results</h2>
+  <p>The source document contains no answer key, so answers are listed but not scored.</p>
+  <p id="sendStatus" role="status"><span id="sendMsg"></span> <button id="retryBtn" hidden>Retry sending</button></p>
+  <p>Name: <b id="rName"></b><br>Time used: <b id="rTime"></b> · Times you left the test window: <b id="rLeaves"></b></p>
+  <table>
+    <thead><tr><th>Q</th><th>Paragraph</th><th>Your answer</th></tr></thead>
+    <tbody id="rBody"></tbody>
+  </table>
+  <div class="actions">
+    <form method="dialog"><button>Review passage</button></form>
+    <button id="restartBtn">Restart</button>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+// The only network request in this page: results are emailed to the teacher via FormSubmit.
+// Swap for FormSubmit's hashed alias (https://formsubmit.co/ajax/<hash>) once it is known.
+const RESULT_EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/nguyenthuythaovy06@gmail.com';
+const KEY = 'ielts-c6t1-p3';
+const DURATION = 25 * 60 * 1000;
+const ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix'];
+const QUESTIONS = { 27: 'B', 28: 'C', 29: 'D', 30: 'E', 31: 'F', 32: 'G' };
+const HEADINGS = [...document.querySelectorAll('.headings li span:last-child')].map(s => s.textContent);
+const $ = id => document.getElementById(id);
+
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+if (!S || typeof S !== 'object') S = { answers: {}, hl: [], leaves: 0 };
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const active = () => S.started && !S.submitted;
+
+// ---- Questions and navigation strip ----
+for (const [n, para] of Object.entries(QUESTIONS)) {
+  const row = document.createElement('div');
+  row.className = 'q'; row.id = 'q' + n;
+  row.innerHTML = `<label for="a${n}"><b>${n}</b> Paragraph ${para}</label>` +
+    `<select id="a${n}"><option value=""></option>${ROMAN.map(r => `<option value="${r}">${r}</option>`).join('')}</select>`;
+  $('qs').appendChild(row);
+  const sel = row.querySelector('select');
+  sel.value = S.answers[n] || '';
+  sel.addEventListener('change', () => { S.answers[n] = sel.value; save(); updateNav(); });
+
+  const b = document.createElement('button');
+  b.id = 'nav' + n; b.textContent = n;
+  b.addEventListener('click', () => {
+    row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    sel.focus({ preventScroll: true });
+    row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 800);
+  });
+  $('nav').appendChild(b);
+}
+function updateNav() {
+  for (const n in QUESTIONS) {
+    const done = !!S.answers[n];
+    $('nav' + n).classList.toggle('answered', done);
+    $('nav' + n).setAttribute('aria-label', `Question ${n}, ${done ? 'answered' : 'unanswered'}`);
+  }
+}
+
+// ---- Timer ----
+const fmt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+function tick() {
+  if (!S.started) return;
+  const left = S.submitted ? 0 : S.endAt - Date.now();
+  $('timer').textContent = S.submitted ? 'Finished' : fmt(left) + ' left';
+  $('timer').classList.toggle('low', !S.submitted && left <= 5 * 60 * 1000);
+  if (!S.submitted && left <= 0) finish();
+}
+setInterval(tick, 500);
+
+$('intro').addEventListener('cancel', e => e.preventDefault()); // must press Start
+$('startForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('studentName').value.trim();
+  if (!name) { $('studentName').value = ''; return $('startForm').reportValidity(); }
+  S.name = name;
+  S.started = true; S.startAt = Date.now(); S.endAt = S.startAt + DURATION; save();
+  $('intro').close(); tick();
+});
+
+// ---- Submit / results ----
+$('submitBtn').addEventListener('click', () => {
+  if (S.submitted) return $('results').showModal();
+  if (!S.started) return;
+  $('confirmLeft').textContent = fmt(S.endAt - Date.now());
+  $('confirmDlg').returnValue = '';
+  $('confirmDlg').showModal();
+});
+$('confirmDlg').addEventListener('close', () => { if ($('confirmDlg').returnValue === 'yes') finish(); });
+
+function finish() {
+  if (S.submitted) return;
+  S.submitted = true; S.submitAt = Math.min(Date.now(), S.endAt); save();
+  document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  showResults();
+  sendResults();
+}
+const answerText = n => S.answers[n] ? `${S.answers[n]} – ${HEADINGS[ROMAN.indexOf(S.answers[n])]}` : '(blank)';
+
+// sendState: 'sending' | 'sent' | 'failed'. A 'sending' state found after a reload
+// means the outcome is unknown, so it is offered as Retry rather than resent automatically.
+function renderSend() {
+  const st = S.sendState, fail = st !== 'sent' && st !== undefined && !sending;
+  $('sendMsg').textContent = st === 'sent' ? 'Results sent to your teacher.'
+    : sending ? 'Sending…'
+    : fail ? 'Your results could not be sent to your teacher. Check your internet connection and try again.' : '';
+  $('sendStatus').classList.toggle('fail', fail);
+  $('retryBtn').hidden = !fail;
+}
+let sending = false;
+async function sendResults() {
+  if (S.sendState === 'sent' || sending) return;
+  sending = true; S.sendState = 'sending'; save(); renderSend();
+  const body = {
+    _subject: `IELTS Reading – ${S.name} – Cambridge 6 Test 1 Passage 3`,
+    _template: 'table',
+    _captcha: 'false',
+    name: S.name,
+    'submitted-at': new Date(S.submitAt).toLocaleString(),
+    'time-used': fmt(S.submitAt - S.startAt),
+    'tab-leave-count': String(S.leaves),
+  };
+  for (const n in QUESTIONS) body['Q' + n] = answerText(n);
+  let ok = false;
+  try {
+    const res = await fetch(RESULT_EMAIL_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => ({}));
+    ok = res.ok && String(data.success) === 'true';
+  } catch (e) { ok = false; }
+  sending = false; S.sendState = ok ? 'sent' : 'failed'; save(); renderSend();
+}
+$('retryBtn').addEventListener('click', sendResults);
+function lock() {
+  document.querySelectorAll('#qs select').forEach(s => s.disabled = true);
+  $('submitBtn').textContent = 'Results';
+  tick();
+}
+function showResults() {
+  lock();
+  $('rTime').textContent = fmt(S.submitAt - S.startAt);
+  $('rLeaves').textContent = S.leaves;
+  $('rName').textContent = S.name || '';
+  renderSend();
+  $('rBody').innerHTML = '';
+  for (const [n, para] of Object.entries(QUESTIONS)) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${n}</td><td>${para}</td><td></td>`;
+    tr.lastChild.textContent = answerText(n);
+    $('rBody').appendChild(tr);
+  }
+  $('results').showModal();
+}
+$('restartBtn').addEventListener('click', () => { localStorage.removeItem(KEY); location.reload(); });
+
+// ---- Leaving the window (counted on return, so a reload is not counted) ----
+let away = false;
+function leave() { if (active()) away = true; }
+function back() {
+  if (!away) return;
+  away = false;
+  if (!active()) return;
+  S.leaves++; save();
+  $('warnCount').textContent = S.leaves;
+  if (!$('warnDlg').open) $('warnDlg').showModal();
+}
+document.addEventListener('visibilitychange', () => document.hidden ? leave() : back());
+window.addEventListener('blur', leave);
+window.addEventListener('focus', back);
+
+// ---- Highlights: stored as character offsets into a pane's text ----
+const hlBtn = $('hlBtn');
+let pending = null; // {action:'add', root, start, end} or {action:'remove', id}
+
+function offsetIn(root, node, off) {
+  const r = document.createRange();
+  r.setStart(root, 0); r.setEnd(node, off);
+  return r.toString().length;
+}
+function applyHl(h) {
+  const root = $(h.root);
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const todo = [];
+  let pos = 0, n;
+  while ((n = w.nextNode()) && pos < h.end) {
+    const len = n.data.length, a = Math.max(h.start, pos) - pos, b = Math.min(h.end, pos + len) - pos;
+    pos += len;
+    if (a >= b) continue;
+    if (n.parentNode.closest('select, button')) continue; // never touch form controls
+    if (!/\S/.test(n.data) && /^(DIV|SECTION|OL|UL|TABLE|TBODY|TR)$/.test(n.parentNode.tagName)) continue; // layout whitespace
+    todo.push([n, a, b]);
+  }
+  for (const [node, a, b] of todo) {
+    let t = node;
+    if (a > 0) t = t.splitText(a);
+    if (b - a < t.data.length) t.splitText(b - a);
+    const m = document.createElement('mark');
+    m.className = 'hl'; m.dataset.id = h.id;
+    t.replaceWith(m); m.appendChild(t);
+  }
+}
+function removeHl(id) {
+  document.querySelectorAll(`mark.hl[data-id="${id}"]`).forEach(m => {
+    const p = m.parentNode; m.replaceWith(...m.childNodes); p.normalize();
+  });
+  S.hl = S.hl.filter(h => h.id !== id); save();
+}
+function showBtn(rect, label) {
+  hlBtn.textContent = label; hlBtn.hidden = false;
+  hlBtn.style.left = Math.max(4, Math.min(rect.left, innerWidth - 150)) + 'px';
+  hlBtn.style.top = (rect.top > 44 ? rect.top - 38 : rect.bottom + 6) + 'px';
+}
+function hideBtn() { hlBtn.hidden = true; pending = null; }
+
+function onSelect(e) {
+  const sel = getSelection();
+  if (sel.rangeCount && !sel.isCollapsed) {
+    const r = sel.getRangeAt(0);
+    const root = r.commonAncestorContainer.nodeType === 1
+      ? r.commonAncestorContainer.closest('.hl-root')
+      : r.commonAncestorContainer.parentNode.closest('.hl-root');
+    if (!root || !r.toString().trim()) return hideBtn();
+    pending = { action: 'add', root: root.id, start: offsetIn(root, r.startContainer, r.startOffset), end: offsetIn(root, r.endContainer, r.endOffset) };
+    const rects = r.getClientRects();
+    return showBtn(rects[0] || r.getBoundingClientRect(), 'Highlight');
+  }
+  const m = e && e.target.closest && e.target.closest('mark.hl');
+  if (m) { pending = { action: 'remove', id: m.dataset.id }; return showBtn(m.getBoundingClientRect(), 'Remove highlight'); }
+  hideBtn();
+}
+document.addEventListener('mouseup', e => { if (e.target !== hlBtn) setTimeout(() => onSelect(e), 0); });
+document.addEventListener('keyup', e => { if (e.shiftKey || e.key === 'Shift') onSelect(e); });
+hlBtn.addEventListener('mousedown', e => e.preventDefault()); // keep the selection
+hlBtn.addEventListener('click', () => {
+  if (!pending) return;
+  if (pending.action === 'add') {
+    const h = { id: String(Date.now()) + Math.random().toString(36).slice(2, 6), root: pending.root, start: pending.start, end: pending.end };
+    applyHl(h); S.hl.push(h); save();
+    getSelection().removeAllRanges();
+  } else removeHl(pending.id);
+  hideBtn();
+});
+document.querySelectorAll('.pane').forEach(p => p.addEventListener('scroll', () => { if (!hlBtn.hidden) hideBtn(); }));
+$('clearHl').addEventListener('click', () => { [...S.hl].forEach(h => removeHl(h.id)); hideBtn(); });
+
+// ---- Resizable divider ----
+const main = $('main'), div = $('divider');
+const setLeft = pct => main.style.setProperty('--left', Math.min(80, Math.max(20, pct)) + '%');
+div.addEventListener('pointerdown', e => {
+  div.setPointerCapture(e.pointerId);
+  const move = ev => { const b = main.getBoundingClientRect(); setLeft((ev.clientX - b.left) / b.width * 100); };
+  div.addEventListener('pointermove', move);
+  div.addEventListener('pointerup', () => div.removeEventListener('pointermove', move), { once: true });
+});
+div.addEventListener('keydown', e => {
+  const cur = parseFloat(main.style.getPropertyValue('--left')) || 50;
+  if (e.key === 'ArrowLeft') setLeft(cur - 5);
+  if (e.key === 'ArrowRight') setLeft(cur + 5);
+});
+
+// ---- Restore ----
+S.hl.forEach(applyHl);
+updateNav();
+if (!S.started) $('intro').showModal();
+else if (S.submitted) showResults();
+else if (Date.now() >= S.endAt) finish();
+tick();
+</script>
+</body>
+</html>
