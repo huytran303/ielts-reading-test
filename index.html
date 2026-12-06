@@ -290,7 +290,7 @@ function renderSend() {
   const st = S.sendState, fail = st !== 'sent' && st !== undefined && !sending;
   $('sendMsg').textContent = st === 'sent' ? 'Results sent to your teacher.'
     : sending ? 'Sending…'
-    : fail ? 'Your results could not be sent to your teacher. Check your internet connection and try again.' : '';
+    : fail ? 'Your results could not be sent to your teacher. ' + (S.sendError || 'Check your internet connection and try again.') : '';
   $('sendStatus').classList.toggle('fail', fail);
   $('retryBtn').hidden = !fail;
 }
@@ -308,7 +308,7 @@ async function sendResults() {
     'times-left-test-screen': String(S.leaves),
   };
   for (const n in QUESTIONS) body['Q' + n] = answerText(n);
-  let ok = false;
+  let ok = false; S.sendError = '';
   try {
     const res = await fetch(RESULT_EMAIL_ENDPOINT, {
       method: 'POST',
@@ -317,6 +317,10 @@ async function sendResults() {
     });
     const data = await res.json().catch(() => ({}));
     ok = res.ok && String(data.success) === 'true';
+    // The mail service answered but refused (e.g. the teacher's address is not activated yet).
+    if (!ok) S.sendError = /activat/i.test(data.message || '')
+      ? 'The teacher\'s mailbox has not been activated yet. Tell your teacher, then press Retry.'
+      : 'The mail service returned an error. Please try again in a moment.';
   } catch (e) { ok = false; }
   sending = false; S.sendState = ok ? 'sent' : 'failed'; save(); renderSend();
 }
