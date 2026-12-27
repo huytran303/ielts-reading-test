@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Reading – Passage 3: Marine debris</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex; flex-direction: column; overflow: hidden;
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1a1a1a; background: #e9e9e9;
+  }
+  button, select { font: inherit; }
+  :focus-visible { outline: 3px solid #1d5fbf; outline-offset: 2px; }
+  input:focus-visible, select:focus-visible { outline: 2px solid #1d5fbf; outline-offset: -1px; border-color: #1d5fbf; }
+  button {
+    padding: 6px 14px; border: 1px solid #888; border-radius: 3px; background: #fff; cursor: pointer;
+  }
+  button:hover { background: #f2f2f2; }
+  button.primary { background: #1d5fbf; border-color: #1d5fbf; color: #fff; }
+  button.primary:hover { background: #174d9b; }
+
+  header {
+    display: flex; align-items: center; gap: 16px; padding: 8px 16px;
+    background: #dcdcdc; border-bottom: 1px solid #bbb;
+  }
+  header h1 { font-size: 16px; margin: 0; flex: 1; font-weight: 600; }
+  #timer { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 92px; text-align: right; }
+  #timer.low { color: #c00; }
+
+  main { flex: 1; display: flex; min-height: 0; background: #fff; --left: 50%; }
+  .pane { overflow: auto; padding: 20px 28px; min-width: 0; }
+  #left { flex: 0 0 var(--left); }
+  #right { flex: 1 1 0; }
+  #divider { flex: 0 0 10px; background: #d0d0d0; cursor: col-resize; touch-action: none; user-select: none; }
+  main.dragging { user-select: none; -webkit-user-select: none; cursor: col-resize; }
+  #divider:hover, #divider:focus-visible { background: #a9c3ea; }
+
+  .pane h2 { font-size: 20px; margin: 0 0 4px; }
+  .pane h3 { font-size: 17px; margin: 24px 0 4px; }
+  .note { color: #444; }
+  .sub { font-style: italic; margin-top: 0; }
+  .box { border: 1px solid #999; padding: 4px 16px; margin: 12px 0; }
+  .box-title { font-weight: 700; text-align: center; }
+  .box li { margin: 4px 0; }
+  table.key { border-collapse: collapse; margin: 8px 0 12px; }
+  table.key th { text-align: left; padding: 2px 24px 2px 0; }
+  .gap {
+    font: inherit; width: 9em; height: 32px; padding: 0 8px; margin: 2px;
+    border: 1px solid #c3c8d0; border-radius: 6px; text-align: center;
+  }
+  .gap::placeholder { font-weight: 700; color: #333; }
+  .gap:disabled { background: #f3f4f6; color: #555; }
+  .q { display: flex; align-items: center; gap: 12px; margin: 10px 0; padding: 4px; border-radius: 3px; }
+  .q label { flex: 1; }
+  .q select {
+    appearance: none; -webkit-appearance: none;
+    height: 38px; min-width: 7.5em; padding: 0 36px 0 14px;
+    border: 1px solid #c3c8d0; border-radius: 8px; color: #1a1a1a; cursor: pointer;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23555' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+    box-shadow: 0 1px 2px rgba(0,0,0,.06); transition: border-color .15s, box-shadow .15s;
+  }
+  .q select:hover:not(:disabled) { border-color: #8d96a3; }
+  .q select:focus-visible { outline: none; border-color: #1d5fbf; box-shadow: 0 0 0 3px rgba(29,95,191,.25); }
+  .q select:disabled { background-color: #f3f4f6; color: #555; cursor: default; box-shadow: none; }
+  .flash { background: #fff3c4; }
+
+  footer { display: flex; align-items: center; gap: 6px; padding: 8px 16px; background: #dcdcdc; border-top: 1px solid #bbb; flex-wrap: wrap; }
+  footer button { min-width: 40px; padding: 4px 8px; }
+  footer button.answered { background: #333; color: #fff; border-color: #333; }
+  footer .spacer { flex: 1; }
+
+  mark.hl { background: #ffe86b; color: inherit; cursor: pointer; }
+  #hlBtn { position: fixed; z-index: 10; padding: 4px 10px; font-size: 14px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+
+  dialog { border: 1px solid #888; border-radius: 4px; max-width: min(640px, 92vw); padding: 20px 24px; }
+  dialog::backdrop { background: rgba(0,0,0,.45); }
+  dialog h2 { margin-top: 0; font-size: 20px; }
+  dialog .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+  #startForm label { display: block; font-weight: 600; margin-top: 8px; }
+  #studentName { font: inherit; width: 100%; padding: 6px 8px; border: 1px solid #777; border-radius: 3px; }
+  #sendStatus.fail { color: #c00; }
+  #results table { border-collapse: collapse; width: 100%; }
+  #results th, #results td { border: 1px solid #bbb; padding: 4px 8px; text-align: left; vertical-align: top; }
+
+  @media (max-width: 800px) {
+    main { flex-direction: column; }
+    #left, #right { flex: 1 1 0; min-height: 0; }
+    #divider { display: none; }
+    #right { border-top: 2px solid #bbb; }
+    .pane { padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>IELTS Reading · Passage 3 · Questions 27-40</h1>
+  <span id="timer" role="timer" aria-label="Time remaining">20:00</span>
+  <button id="submitBtn" class="primary">Submit</button>
+</header>
+
+<main id="main">
+  <section class="pane hl-root" id="left" aria-label="Reading passage">
+    <p class="note"><b>READING PASSAGE 3</b></p>
+    <p class="note">You should spend about 20 minutes on <b>Questions 27-40</b> which are based on Reading Passage 3 below.</p>
+
+    <p>Chelsea Rochman, an ecologist at the University of California, Davis, has been trying to answer a dismal question: Is everything terrible, or are things just very, very bad?</p>
+
+    <p>Rochman is a member of the National Center for Ecological Analysis and Synthesis’s marine-debris working group, a collection of scientists who study, among other things, the growing problem of marine debris, also known as ocean trash. Plenty of studies have sounded alarm bells about the state of marine debris; in a recent paper published in the journal Ecology, Rochman and her colleagues set out to determine how many of those perceived risks are real.</p>
+
+    <p>Often, Rochman says, scientists will end a paper by speculating about the broader impacts of what they’ve found. For example, a study could show that certain seabirds eat plastic bags, and go on to warn that whole bird populations are at risk of dying out. ‘But the truth was that nobody had yet tested those perceived threats,’ Rochman says. ‘There wasn’t a lot of information.’</p>
+
+    <p>Rochman and her colleagues examined more than a hundred papers on the impacts of marine debris that were published through 2013. Within each paper, they asked what threats scientists had studied – 366 perceived threats in all – and what they’d actually found.</p>
+
+    <p>In 83 percent of cases, the perceived dangers of ocean trash were proven true. In the remaining cases, the working group found the studies had weaknesses in design and content which affected the validity of their conclusions – they lacked a control group, for example, or used faulty statistics.</p>
+
+    <p>Strikingly, Rochman says, only one well-designed study failed to find the effect it was looking for, an investigation of mussels ingesting microscopic bits. The plastic moved from the mussels’ stomachs to their bloodstreams, scientists found, and stayed there for weeks – but didn’t seem to stress out the shellfish.</p>
+
+    <p>While mussels may be fine eating trash, though, the analysis also gave a clearer picture of the many ways that ocean debris is bothersome.</p>
+
+    <p>Within the studies they looked at, most of the proven threats came from plastic debris, rather than other materials like metal or wood. Most of the dangers also involved large pieces of debris – animals getting entangled in trash, for example, or eating it and severely injuring themselves.</p>
+
+    <p>But a lot of ocean debris is ‘microplastic’, or pieces smaller than five millimeters. These may be ingredients used in cosmetics and toiletries, fibers shed by synthetic clothing in the wash, or eroded remnants of larger debris. Compared to the number of studies investigating large-scale debris, Rochman’s group found little research on the effects of these tiny bits. ‘There are a lot of open questions still for microplastic,’ Rochman says, though she notes that more papers on the subject have been published since 2013, the cutoff point for the group’s analysis.</p>
+
+    <p>There are also, she adds, a lot of open questions about the ways that ocean debris can lead to sea-creature death. Many studies have looked at how plastic affects an individual animal, or that animal’s tissues or cells, rather than whole populations. And in the lab, scientists often use higher concentrations of plastic than what’s really in the ocean. None of that tells us how many birds or fish or sea turtles could die from plastic pollution – or how deaths in one species could affect that animal’s predators, or the rest of the ecosystem.</p>
+
+    <p>‘We need to be asking more ecologically relevant questions,’ Rochman says. Usually, scientists don’t know exactly how disasters such as a tanker accidentally spilling its whole cargo of oil and polluting huge areas of the ocean will affect the environment until after they’ve happened. ‘We don’t ask the right questions early enough,’ she says. But if ecologists can understand how the slow-moving effect of ocean trash is damaging ecosystems, they might be able to prevent things from getting worse.</p>
+
+    <p>Asking the right questions can help policy makers, and the public, figure out where to focus their attention. The problems that look or sound most dramatic may not be the best places to start. For example, the name of the ‘Great Pacific Garbage Patch’ – a collection of marine debris in the northern Pacific Ocean – might conjure up a vast, floating trash island. In reality though, much of the debris is tiny or below the surface; a person could sail through the area without seeing any trash at all. A Dutch group called ‘The Ocean Cleanup’ is currently working on plans to put mechanical devices in the Pacific Garbage Patch and similar areas to suck up plastic. But a recent paper used simulations to show that strategically positioning the cleanup devices closer to shore would more effectively reduce pollution over the long term.</p>
+
+    <p>‘I think clearing up some of these misperceptions is really important,’ Rochman says. Among scientists as well as in the media, she says, ‘A lot of the images about strandings and entanglement and all of that cause the perception that plastic debris is killing everything in the ocean.’ Interrogating the existing scientific literature can help ecologists figure out which problems really need addressing, and which ones they’d be better off – like the mussels – absorbing and ignoring.</p>
+  </section>
+
+  <div id="divider" role="separator" aria-orientation="vertical" aria-label="Resize panes" tabindex="0"></div>
+
+  <section class="pane hl-root" id="right" aria-label="Questions">
+    <h3 style="margin-top:0">Questions 27-33</h3>
+    <p>Do the following statements agree with the information given in Reading Passage 3?</p>
+    <p><i>In boxes 27-33 on your answer sheet, write</i></p>
+    <table class="key">
+      <tr><th>TRUE</th><td>if the statement agrees with the information</td></tr>
+      <tr><th>FALSE</th><td>if the statement contradicts the information</td></tr>
+      <tr><th>NOT GIVEN</th><td>if there is no information on this</td></tr>
+    </table>
+    <div id="qs">
+      <div class="q"><label for="a27"><b>27</b> Rochman and her colleagues were the first people to research the problem of marine debris.</label><select id="a27"><option value=""></option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+      <div class="q"><label for="a28"><b>28</b> The creatures most in danger from ocean trash are certain seabirds.</label><select id="a28"><option value=""></option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+      <div class="q"><label for="a29"><b>29</b> The studies Rochman has reviewed have already proved that populations of some birds will soon become extinct.</label><select id="a29"><option value=""></option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+      <div class="q"><label for="a30"><b>30</b> Rochman analysed papers on the different kinds of danger caused by ocean trash.</label><select id="a30"><option value=""></option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+      <div class="q"><label for="a31"><b>31</b> Most of the research analysed by Rochman and her colleagues was badly designed.</label><select id="a31"><option value=""></option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+      <div class="q"><label for="a32"><b>32</b> One study examined by Rochman was expecting to find that mussels were harmed by eating plastic.</label><select id="a32"><option value=""></option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+      <div class="q"><label for="a33"><b>33</b> Some mussels choose to eat plastic in preference to their natural diet.</label><select id="a33"><option value=""></option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+    </div>
+
+    <h3>Questions 34-39</h3>
+    <p>Complete the notes below.</p>
+    <p><i>Choose <b>ONE WORD ONLY</b> from the passage for each answer.</i></p>
+    <p><i>Write your answers in boxes 34-39 on your answer sheet.</i></p>
+    <div class="box">
+      <p class="box-title">Findings related to marine debris</p>
+      <p>Studies of marine debris found the biggest threats were</p>
+      <ul>
+        <li>plastic (not metal or wood)</li>
+        <li>bits of debris that were <input class="gap" id="a34" placeholder="34" aria-label="Question 34" autocomplete="off" autocapitalize="off" spellcheck="false"> (harmful to animals)</li>
+      </ul>
+      <p>There was little research into <input class="gap" id="a35" placeholder="35" aria-label="Question 35" autocomplete="off" autocapitalize="off" spellcheck="false"> e.g. from synthetic fibres.</p>
+      <p><b>Drawbacks of the studies examined</b></p>
+      <ul>
+        <li>most of them focused on individual animals, not entire <input class="gap" id="a36" placeholder="36" aria-label="Question 36" autocomplete="off" autocapitalize="off" spellcheck="false"></li>
+        <li>the <input class="gap" id="a37" placeholder="37" aria-label="Question 37" autocomplete="off" autocapitalize="off" spellcheck="false"> of plastic used in the lab did not always reflect those in the ocean</li>
+        <li>there was insufficient information on
+          <ul>
+            <li>numbers of animals which could be affected</li>
+            <li>the impact of a reduction in numbers on the <input class="gap" id="a38" placeholder="38" aria-label="Question 38" autocomplete="off" autocapitalize="off" spellcheck="false"> of that species</li>
+            <li>the impact on the ecosystem</li>
+          </ul>
+        </li>
+      </ul>
+      <p>Rochman says more information is needed on the possible impact of future <input class="gap" id="a39" placeholder="39" aria-label="Question 39" autocomplete="off" autocapitalize="off" spellcheck="false"> (e.g. involving oil).</p>
+    </div>
+
+    <h3>Question 40</h3>
+    <p><i>Choose the correct letter, <b>A, B, C</b> or <b>D</b>.</i></p>
+    <p><i>Write the correct letter in box 40 on your answer sheet.</i></p>
+    <div class="q"><label for="a40"><b>40</b> What would be the best title for this passage?</label><select id="a40"><option value=""></option><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+    <ol type="A">
+      <li>Assessing the threat of marine debris</li>
+      <li>Marine debris: who is to blame?</li>
+      <li>A new solution to the problem of marine debris</li>
+      <li>Marine debris: the need for international action</li>
+    </ol>
+  </section>
+</main>
+
+<footer aria-label="Question navigation">
+  <span>Part 3</span>
+  <span id="nav"></span>
+  <span class="spacer"></span>
+  <button id="clearHl">Clear highlights</button>
+</footer>
+
+<button id="hlBtn" hidden></button>
+
+<dialog id="intro">
+  <h2>IELTS Reading – Passage 3</h2>
+  <ul>
+    <li>You have <b>20 minutes</b> for Questions 27-40. The timer starts when you press Start.</li>
+    <li>Do <b>not</b> look anything up online or use other tabs or apps. The test runs in <b>full screen</b>. Leaving full screen or this window is counted and sent with your result.</li>
+    <li>Select text in the passage or questions to highlight it. Click a highlight to remove it.</li>
+    <li>The test is submitted automatically when time runs out. Your progress is saved if the page reloads.</li>
+  </ul>
+  <form id="startForm">
+    <label for="studentName">Full name</label>
+    <input id="studentName" name="name" required autocomplete="name">
+    <div class="actions"><button id="startBtn" class="primary">Start</button></div>
+  </form>
+</dialog>
+
+<dialog id="confirmDlg">
+  <h2>Submit your answers?</h2>
+  <p>You still have <span id="confirmLeft"></span> left. You cannot change your answers after submitting.</p>
+  <form method="dialog" class="actions">
+    <button value="no">Keep working</button>
+    <button value="yes" class="primary">Submit</button>
+  </form>
+</dialog>
+
+<dialog id="warnDlg">
+  <h2>You left the test screen</h2>
+  <p>The test must stay in full screen. Do not switch tabs or apps, and do not look anything up online. Times you have left the test screen: <b id="warnCount"></b>.</p>
+  <form method="dialog" class="actions"><button class="primary">Back to the test</button></form>
+</dialog>
+
+<dialog id="results">
+  <h2>Results</h2>
+  <p>The source document contains no answer key, so answers are listed but not scored.</p>
+  <p id="sendStatus" role="status"><span id="sendMsg"></span> <button id="retryBtn" hidden>Retry sending</button></p>
+  <p>Name: <b id="rName"></b><br>Time used: <b id="rTime"></b> · Times you left the test screen: <b id="rLeaves"></b></p>
+  <table>
+    <thead><tr><th>Q</th><th>Your answer</th></tr></thead>
+    <tbody id="rBody"></tbody>
+  </table>
+  <div class="actions">
+    <form method="dialog"><button>Review passage</button></form>
+    <button id="restartBtn">Restart</button>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+// The only network request in this page: results are emailed to the teacher via FormSubmit.
+// Swap for FormSubmit's hashed alias (https://formsubmit.co/ajax/<hash>) once it is known.
+const RESULT_EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/nguyenthuythaovy06@gmail.com';
+const KEY = 'ielts-marine-debris-p3';
+const DURATION = 20 * 60 * 1000;
+const NUMS = Array.from({ length: 14 }, (_, i) => 27 + i); // every question has a control with id "a<n>"
+const $ = id => document.getElementById(id);
+
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+if (!S || typeof S !== 'object') S = { answers: {}, hl: [], leaves: 0 };
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const active = () => S.started && !S.submitted;
+
+// ---- Questions and navigation strip ----
+for (const n of NUMS) {
+  const ctl = $('a' + n), row = ctl.closest('.q, li, p');
+  ctl.value = S.answers[n] || '';
+  ctl.addEventListener('input', () => { S.answers[n] = ctl.value; save(); updateNav(); });
+
+  const b = document.createElement('button');
+  b.id = 'nav' + n; b.textContent = n;
+  b.addEventListener('click', () => {
+    row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    ctl.focus({ preventScroll: true });
+    row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 800);
+  });
+  $('nav').appendChild(b);
+}
+function updateNav() {
+  for (const n of NUMS) {
+    const done = !!(S.answers[n] || '').trim();
+    $('nav' + n).classList.toggle('answered', done);
+    $('nav' + n).setAttribute('aria-label', `Question ${n}, ${done ? 'answered' : 'unanswered'}`);
+  }
+}
+
+// ---- Timer ----
+const fmt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+function tick() {
+  if (!S.started) return;
+  const left = S.submitted ? 0 : S.endAt - Date.now();
+  $('timer').textContent = S.submitted ? 'Finished' : fmt(left) + ' left';
+  $('timer').classList.toggle('low', !S.submitted && left <= 5 * 60 * 1000);
+  if (!S.submitted && left <= 0) finish();
+}
+setInterval(tick, 500);
+
+$('intro').addEventListener('cancel', e => e.preventDefault()); // must press Start
+$('startForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('studentName').value.trim();
+  if (!name) { $('studentName').value = ''; return $('startForm').reportValidity(); }
+  S.name = name;
+  S.started = true; S.startAt = Date.now(); S.endAt = S.startAt + DURATION; save();
+  $('intro').close(); tick(); goFull();
+});
+
+// ---- Submit / results ----
+$('submitBtn').addEventListener('click', () => {
+  if (S.submitted) return $('results').showModal();
+  if (!S.started) return;
+  $('confirmLeft').textContent = fmt(S.endAt - Date.now());
+  $('confirmDlg').returnValue = '';
+  $('confirmDlg').showModal();
+});
+$('confirmDlg').addEventListener('close', () => { if ($('confirmDlg').returnValue === 'yes') finish(); });
+
+function finish() {
+  if (S.submitted) return;
+  S.submitted = true; S.submitAt = Math.min(Date.now(), S.endAt); save();
+  document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  showResults();
+  sendResults();
+}
+const answerText = n => (S.answers[n] || '').trim() || '(blank)';
+
+// sendState: 'sending' | 'sent' | 'failed'. A 'sending' state found after a reload
+// means the outcome is unknown, so it is offered as Retry rather than resent automatically.
+function renderSend() {
+  const st = S.sendState, fail = st !== 'sent' && st !== undefined && !sending;
+  $('sendMsg').textContent = st === 'sent' ? 'Results sent to your teacher.'
+    : sending ? 'Sending…'
+    : fail ? 'Your results could not be sent to your teacher. ' + (S.sendError || 'Check your internet connection and try again.') : '';
+  $('sendStatus').classList.toggle('fail', fail);
+  $('retryBtn').hidden = !fail;
+}
+let sending = false;
+async function sendResults() {
+  if (S.sendState === 'sent' || sending) return;
+  sending = true; S.sendState = 'sending'; save(); renderSend();
+  const body = {
+    _subject: `IELTS Reading – ${S.name} – Marine debris, Passage 3 (Q27-40)`,
+    _template: 'table',
+    _captcha: 'false',
+    name: S.name,
+    'submitted-at': new Date(S.submitAt).toLocaleString(),
+    'time-used': fmt(S.submitAt - S.startAt),
+    'times-left-test-screen': String(S.leaves),
+  };
+  for (const n of NUMS) body['Q' + n] = answerText(n);
+  let ok = false; S.sendError = '';
+  try {
+    const res = await fetch(RESULT_EMAIL_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => ({}));
+    ok = res.ok && String(data.success) === 'true';
+    // The mail service answered but refused (e.g. the teacher's address is not activated yet).
+    if (!ok) S.sendError = /activat/i.test(data.message || '')
+      ? 'The teacher\'s mailbox has not been activated yet. Tell your teacher, then press Retry.'
+      : 'The mail service returned an error. Please try again in a moment.';
+  } catch (e) { ok = false; }
+  sending = false; S.sendState = ok ? 'sent' : 'failed'; save(); renderSend();
+}
+$('retryBtn').addEventListener('click', sendResults);
+function lock() {
+  document.querySelectorAll('#right select, #right input').forEach(s => s.disabled = true);
+  $('submitBtn').textContent = 'Results';
+  tick();
+}
+function showResults() {
+  lock();
+  $('rTime').textContent = fmt(S.submitAt - S.startAt);
+  $('rLeaves').textContent = S.leaves;
+  $('rName').textContent = S.name || '';
+  renderSend();
+  $('rBody').innerHTML = '';
+  for (const n of NUMS) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${n}</td><td></td>`;
+    tr.lastChild.textContent = answerText(n);
+    $('rBody').appendChild(tr);
+  }
+  $('results').showModal();
+}
+$('restartBtn').addEventListener('click', () => { localStorage.removeItem(KEY); location.reload(); });
+
+// ---- Leaving the window (counted on return, so a reload is not counted) ----
+let away = false, countedAt = 0;
+// A blur right after a counted fullscreen exit is the same incident, not a second one.
+function leave() { if (active() && Date.now() - countedAt > 1000) away = true; }
+function warn() {
+  $('warnCount').textContent = S.leaves;
+  if (!$('warnDlg').open) $('warnDlg').showModal();
+}
+function back() {
+  if (!away) return;
+  away = false;
+  if (!active()) return;
+  S.leaves++; countedAt = Date.now(); save();
+  warn();
+}
+
+// ---- Full screen is required during the test (skipped where unsupported, e.g. iPhone) ----
+const needFull = () => active() && document.fullscreenEnabled && !document.fullscreenElement;
+function goFull() { if (needFull()) document.documentElement.requestFullscreen().catch(() => {}); }
+document.addEventListener('fullscreenchange', () => {
+  if (!needFull()) return;
+  if (document.hasFocus()) { away = true; back(); } // exited with Esc; otherwise counted on return
+  else { away = true; warn(); }
+});
+$('warnDlg').addEventListener('cancel', e => e.preventDefault());
+$('warnDlg').addEventListener('close', () => { goFull(); setTimeout(() => { if (needFull()) warn(); }, 1500); });
+document.addEventListener('visibilitychange', () => document.hidden ? leave() : back());
+window.addEventListener('blur', leave);
+window.addEventListener('focus', back);
+
+// ---- Highlights: stored as character offsets into a pane's text ----
+const hlBtn = $('hlBtn');
+let pending = null; // {action:'add', root, start, end} or {action:'remove', id}
+
+function offsetIn(root, node, off) {
+  const r = document.createRange();
+  r.setStart(root, 0); r.setEnd(node, off);
+  return r.toString().length;
+}
+function applyHl(h) {
+  const root = $(h.root);
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const todo = [];
+  let pos = 0, n;
+  while ((n = w.nextNode()) && pos < h.end) {
+    const len = n.data.length, a = Math.max(h.start, pos) - pos, b = Math.min(h.end, pos + len) - pos;
+    pos += len;
+    if (a >= b) continue;
+    if (n.parentNode.closest('select, button')) continue; // never touch form controls
+    if (!/\S/.test(n.data) && /^(DIV|SECTION|OL|UL|TABLE|TBODY|TR)$/.test(n.parentNode.tagName)) continue; // layout whitespace
+    todo.push([n, a, b]);
+  }
+  for (const [node, a, b] of todo) {
+    let t = node;
+    if (a > 0) t = t.splitText(a);
+    if (b - a < t.data.length) t.splitText(b - a);
+    const m = document.createElement('mark');
+    m.className = 'hl'; m.dataset.id = h.id;
+    t.replaceWith(m); m.appendChild(t);
+  }
+}
+function removeHl(id) {
+  document.querySelectorAll(`mark.hl[data-id="${id}"]`).forEach(m => {
+    const p = m.parentNode; m.replaceWith(...m.childNodes); p.normalize();
+  });
+  S.hl = S.hl.filter(h => h.id !== id); save();
+}
+function showBtn(rect, label) {
+  hlBtn.textContent = label; hlBtn.hidden = false;
+  hlBtn.style.left = Math.max(4, Math.min(rect.left, innerWidth - 150)) + 'px';
+  hlBtn.style.top = (rect.top > 44 ? rect.top - 38 : rect.bottom + 6) + 'px';
+}
+function hideBtn() { hlBtn.hidden = true; pending = null; }
+
+function onSelect(e) {
+  const sel = getSelection();
+  if (sel.rangeCount && !sel.isCollapsed) {
+    const r = sel.getRangeAt(0);
+    const root = r.commonAncestorContainer.nodeType === 1
+      ? r.commonAncestorContainer.closest('.hl-root')
+      : r.commonAncestorContainer.parentNode.closest('.hl-root');
+    if (!root || !r.toString().trim()) return hideBtn();
+    pending = { action: 'add', root: root.id, start: offsetIn(root, r.startContainer, r.startOffset), end: offsetIn(root, r.endContainer, r.endOffset) };
+    const rects = r.getClientRects();
+    return showBtn(rects[0] || r.getBoundingClientRect(), 'Highlight');
+  }
+  const m = e && e.target.closest && e.target.closest('mark.hl');
+  if (m) { pending = { action: 'remove', id: m.dataset.id }; return showBtn(m.getBoundingClientRect(), 'Remove highlight'); }
+  hideBtn();
+}
+document.addEventListener('mouseup', e => { if (e.target !== hlBtn) setTimeout(() => onSelect(e), 0); });
+document.addEventListener('keyup', e => { if (e.shiftKey || e.key === 'Shift') onSelect(e); });
+hlBtn.addEventListener('mousedown', e => e.preventDefault()); // keep the selection
+hlBtn.addEventListener('click', () => {
+  if (!pending) return;
+  if (pending.action === 'add') {
+    const h = { id: String(Date.now()) + Math.random().toString(36).slice(2, 6), root: pending.root, start: pending.start, end: pending.end };
+    applyHl(h); S.hl.push(h); save();
+    getSelection().removeAllRanges();
+  } else removeHl(pending.id);
+  hideBtn();
+});
+document.querySelectorAll('.pane').forEach(p => p.addEventListener('scroll', () => { if (!hlBtn.hidden) hideBtn(); }));
+$('clearHl').addEventListener('click', () => { [...S.hl].forEach(h => removeHl(h.id)); hideBtn(); });
+
+// ---- Resizable divider ----
+const main = $('main'), div = $('divider');
+const setLeft = pct => main.style.setProperty('--left', Math.min(80, Math.max(20, pct)) + '%');
+const drag = e => { const b = main.getBoundingClientRect(); setLeft((e.clientX - b.left) / b.width * 100); };
+const endDrag = () => { div.removeEventListener('pointermove', drag); main.classList.remove('dragging'); };
+div.addEventListener('pointerdown', e => {
+  e.preventDefault(); // do not start a text selection
+  div.setPointerCapture(e.pointerId);
+  main.classList.add('dragging');
+  div.addEventListener('pointermove', drag);
+});
+div.addEventListener('pointerup', endDrag);
+div.addEventListener('pointercancel', endDrag);
+div.addEventListener('lostpointercapture', endDrag);
+div.addEventListener('keydown', e => {
+  const cur = parseFloat(main.style.getPropertyValue('--left')) || 50;
+  if (e.key === 'ArrowLeft') setLeft(cur - 5);
+  if (e.key === 'ArrowRight') setLeft(cur + 5);
+});
+
+// ---- Restore ----
+S.hl.forEach(applyHl);
+updateNav();
+if (!S.started) $('intro').showModal();
+else if (S.submitted) showResults();
+else if (Date.now() >= S.endAt) finish();
+else if (needFull()) warn(); // reloaded mid-test: a click is needed to re-enter full screen
+tick();
+</script>
+</body>
+</html>
